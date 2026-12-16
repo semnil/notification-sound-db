@@ -431,6 +431,7 @@ def build_site(repository: Path, output: Path | None = None) -> Path:
         (destination / generated).unlink(missing_ok=True)
 
     write_csv(repository)
+    shutil.copy2(repository / "LICENSE-DATA.md", destination / "LICENSE-DATA.md")
     shutil.copytree(repository / "data", destination / "data")
     shutil.copytree(repository / "web/static", destination / "assets")
     shutil.copy2(repository / "web/static/favicon.svg", destination / "favicon.svg")

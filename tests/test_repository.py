@@ -101,6 +101,10 @@ def test_requirements_lock_pins_every_runtime_dependency() -> None:
 
 def test_bilingual_static_site_builds(tmp_path: Path) -> None:
     destination = build_site(ROOT, tmp_path / "site")
+    for readme in ("README.md", "README.ja.md"):
+        data = destination / "data"
+        assert "](../LICENSE-DATA.md)" in (data / readme).read_text(encoding="utf-8")
+        assert (data / "../LICENSE-DATA.md").read_bytes() == (ROOT / "LICENSE-DATA.md").read_bytes()
     assert (destination / "index.html").exists()
     assert (destination / "ja/index.html").exists()
     assert (destination / "methodology.html").exists()
