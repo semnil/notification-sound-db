@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import posixpath
 import re
 import shutil
 import subprocess
@@ -207,6 +208,21 @@ def test_methodology_language_switch_keeps_current_page(tmp_path: Path) -> None:
     japanese = (destination / "ja/methodology.html").read_text(encoding="utf-8")
     assert 'class="language-link" href="ja/methodology.html"' in english
     assert 'class="language-link" href="../methodology.html"' in japanese
+
+
+def test_japanese_pages_link_to_japanese_pages(tmp_path: Path) -> None:
+    destination = build_site(ROOT, tmp_path / "site")
+    outside = []
+    for page in sorted((destination / "ja").rglob("*.html")):
+        page_path = page.relative_to(destination).as_posix()
+        for tag in re.findall(r"<a\b[^>]*>", page.read_text(encoding="utf-8")):
+            href = re.search(r'\bhref="([^"]+)"', tag)
+            if not href or "language-link" in tag or re.match(r"https?:|#", href[1]):
+                continue
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(page_path), href[1]))
+            if not target.startswith(("ja/", "data/")):
+                outside.append(f"{page_path} -> {href[1]}")
+    assert outside == []
 
 
 def test_spectrum_chart_places_frequency_horizontally_and_energy_vertically() -> None:

@@ -32,16 +32,23 @@
     }
   };
 
-  const preferredLanguage = storedLanguage() || browserLanguage();
+  const keepPageState = (href) => {
+    const destination = new URL(href, window.location.href);
+    destination.search = window.location.search;
+    destination.hash = window.location.hash;
+    return destination.href;
+  };
+
+  // English pages follow a saved choice, then the browser language.
+  // Other pages move only on a saved choice.
+  const preferredLanguage = storedLanguage()
+    || (currentLanguage === 'en' ? browserLanguage() : currentLanguage);
   if (preferredLanguage !== currentLanguage) {
     const alternate = document.querySelector(
       `link[rel="alternate"][hreflang="${preferredLanguage}"]`,
     );
     if (alternate) {
-      const destination = new URL(alternate.href, window.location.href);
-      destination.search = window.location.search;
-      destination.hash = window.location.hash;
-      window.location.replace(destination.href);
+      window.location.replace(keepPageState(alternate.href));
       return;
     }
   }
@@ -51,6 +58,7 @@
     if (!languageLink) return;
     languageLink.addEventListener('click', () => {
       rememberLanguage(languageLink.hreflang);
+      languageLink.href = keepPageState(languageLink.href);
     });
   });
 })();

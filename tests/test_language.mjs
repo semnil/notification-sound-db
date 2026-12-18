@@ -10,18 +10,20 @@ const runLanguageScript = ({
   pageLanguage = 'en',
   storedLanguage = null,
 } = {}) => {
-  const state = {
-    click: null,
-    domReady: null,
-    replaced: null,
-    saved: null,
-  };
   const targetLanguage = pageLanguage === 'ja' ? 'en' : 'ja';
   const languageLink = {
+    href: `https://notification-sound-db.semnil.com${targetLanguage === 'ja' ? '/ja/' : '/'}`,
     hreflang: targetLanguage,
     addEventListener(event, listener) {
       if (event === 'click') state.click = listener;
     },
+  };
+  const state = {
+    click: null,
+    domReady: null,
+    languageLink,
+    replaced: null,
+    saved: null,
   };
   const location = {
     hash: '#measurements',
@@ -73,7 +75,7 @@ test('browser preference selects Japanese and preserves URL state', () => {
   );
 });
 
-test('stored selection takes priority over browser preference', () => {
+test('stored English moves a Japanese page to English', () => {
   const state = runLanguageScript({
     browserLanguages: ['ja-JP', 'en-US'],
     pageLanguage: 'ja',
@@ -85,7 +87,20 @@ test('stored selection takes priority over browser preference', () => {
   );
 });
 
-test('language switch stores an explicit selection', () => {
+test('Japanese page ignores browser preference without a stored selection', () => {
+  const state = runLanguageScript({ pageLanguage: 'ja' });
+  assert.equal(state.replaced, null);
+});
+
+test('stored English keeps an English page for a Japanese browser', () => {
+  const state = runLanguageScript({
+    browserLanguages: ['ja-JP'],
+    storedLanguage: 'en',
+  });
+  assert.equal(state.replaced, null);
+});
+
+test('language switch stores the selection and keeps the query and fragment', () => {
   const state = runLanguageScript();
   assert.equal(state.replaced, null);
   state.domReady();
@@ -94,4 +109,8 @@ test('language switch stores an explicit selection', () => {
     key: 'notification-sound-db.language',
     value: 'ja',
   });
+  assert.equal(
+    state.languageLink.href,
+    'https://notification-sound-db.semnil.com/ja/?q=bell#measurements',
+  );
 });
