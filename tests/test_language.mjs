@@ -10,18 +10,20 @@ const runLanguageScript = ({
   pageLanguage = 'en',
   storedLanguage = null,
 } = {}) => {
-  const state = {
-    click: null,
-    domReady: null,
-    replaced: null,
-    saved: null,
-  };
   const targetLanguage = pageLanguage === 'ja' ? 'en' : 'ja';
   const languageLink = {
+    href: `https://notification-sound-db.semnil.com${targetLanguage === 'ja' ? '/ja/' : '/'}`,
     hreflang: targetLanguage,
     addEventListener(event, listener) {
       if (event === 'click') state.click = listener;
     },
+  };
+  const state = {
+    click: null,
+    domReady: null,
+    languageLink,
+    replaced: null,
+    saved: null,
   };
   const location = {
     hash: '#measurements',
@@ -98,7 +100,7 @@ test('stored English keeps an English page for a Japanese browser', () => {
   assert.equal(state.replaced, null);
 });
 
-test('language switch stores an explicit selection', () => {
+test('language switch stores the selection and keeps the query and fragment', () => {
   const state = runLanguageScript();
   assert.equal(state.replaced, null);
   state.domReady();
@@ -107,4 +109,8 @@ test('language switch stores an explicit selection', () => {
     key: 'notification-sound-db.language',
     value: 'ja',
   });
+  assert.equal(
+    state.languageLink.href,
+    'https://notification-sound-db.semnil.com/ja/?q=bell#measurements',
+  );
 });
