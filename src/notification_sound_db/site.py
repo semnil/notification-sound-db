@@ -380,8 +380,8 @@ def _environment(repository: Path) -> Environment:
 def _language_paths(language: str) -> dict[str, str]:
     if language == "ja":
         return {
-            "home": "../index.html",
-            "methodology": "../methodology.html",
+            "home": "index.html",
+            "methodology": "methodology.html",
             "language": "../index.html",
             "asset_prefix": "sounds/",
             "root_prefix": "../",
