@@ -73,7 +73,7 @@ test('browser preference selects Japanese and preserves URL state', () => {
   );
 });
 
-test('stored selection takes priority over browser preference', () => {
+test('stored English moves a Japanese page to English', () => {
   const state = runLanguageScript({
     browserLanguages: ['ja-JP', 'en-US'],
     pageLanguage: 'ja',
@@ -83,6 +83,19 @@ test('stored selection takes priority over browser preference', () => {
     state.replaced,
     'https://notification-sound-db.semnil.com/?q=bell#measurements',
   );
+});
+
+test('Japanese page ignores browser preference without a stored selection', () => {
+  const state = runLanguageScript({ pageLanguage: 'ja' });
+  assert.equal(state.replaced, null);
+});
+
+test('stored English keeps an English page for a Japanese browser', () => {
+  const state = runLanguageScript({
+    browserLanguages: ['ja-JP'],
+    storedLanguage: 'en',
+  });
+  assert.equal(state.replaced, null);
 });
 
 test('language switch stores an explicit selection', () => {

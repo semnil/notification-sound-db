@@ -32,7 +32,10 @@
     }
   };
 
-  const preferredLanguage = storedLanguage() || browserLanguage();
+  // English pages follow a saved choice, then the browser language.
+  // Other pages move only on a saved choice.
+  const preferredLanguage = storedLanguage()
+    || (currentLanguage === 'en' ? browserLanguage() : currentLanguage);
   if (preferredLanguage !== currentLanguage) {
     const alternate = document.querySelector(
       `link[rel="alternate"][hreflang="${preferredLanguage}"]`,

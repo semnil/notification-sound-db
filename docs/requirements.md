@@ -156,7 +156,10 @@ On desktop, constrain long result tables to a viewport-height scroll region. Whe
 horizontally, expose persistent, keyboard-accessible left/right controls in addition to the native
 scrollbar. Use the labeled card layout only on narrow mobile screens.
 
-On a first visit, choose English or Japanese from the browser's ordered language preferences,
-which normally reflect the OS locale. Persist an explicit language-switch selection in browser
-local storage and prefer it over automatic detection on later visits. Preserve the current page,
-query parameters, and fragment when changing languages.
+On a first visit to an English page, choose English or Japanese from the browser's ordered
+language preferences, which normally reflect the OS locale. Japanese pages do not switch to English
+on browser preferences, so that a Japanese page rendered with a non-Japanese browser language, as
+search-engine crawlers do, keeps its own canonical URL. Persist an explicit language-switch
+selection in browser local storage and prefer it over automatic detection on later visits; a stored
+English selection moves a Japanese page to English. Preserve the current page, query parameters,
+and fragment when changing languages.
