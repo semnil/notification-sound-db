@@ -1,6 +1,14 @@
 {% extends "base.html" %}
 {% set primary = occurrences[0] %}
-{% block title %}{{ primary.name }} — {{ text.title }}{% endblock %}
+{% block title %}{{ primary.name }} — {{ primary.source_names[lang] }} — {{ text.title }}{% endblock %}
+{% block description %}{{ text.detail_description.format(
+  name=primary.name,
+  source=primary.source_names[lang],
+  event=event_names[primary.event_type][lang],
+  integrated=asset.loudness.integrated_lufs|metric('LUFS'),
+  true_peak=asset.loudness.true_peak_dbtp|metric('dBTP'),
+  duration=asset.audio.duration_seconds|metric('s', 3),
+) }}{% endblock %}
 {% block content %}
 <article class="detail-page">
   <a class="back-link" href="{{ paths.home }}">← {{ text.back }}</a>

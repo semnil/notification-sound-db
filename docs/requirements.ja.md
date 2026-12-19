@@ -129,6 +129,9 @@ OS、アプリケーション、プレイヤー、ミキサー、再生機器の
 レスポンシブでキーボード操作できる動作、JavaScript なしでも有用なリンク、canonical／alternate／OG
 メタデータ、JSON／CSV のダウンロードを提供する。音源は保存・再生しない。
 
+各詳細ページのtitleには音の名前と取得元を、説明（metaとOGのdescription）には取得元・イベント種別・
+統合ラウドネス・トゥルーピーク・長さを入れる。サイト共通の題名と説明文のままにしない。
+
 英日すべてのcanonicalページを収録し、相互の `hreflang` と `x-default` を持つXMLサイトマップを
 ルートに生成して `robots.txt` から参照する。正方形SVG faviconは安定したルートURL
 `/favicon.svg` で公開し、全ページから参照する。
