@@ -135,6 +135,10 @@ snapshot time; distinct values, units, provenance, and caveats; English/Japanese
 responsive and keyboard-accessible operation; useful no-JS links; canonical/alternate/OG
 metadata; and JSON/CSV downloads. Do not store or play audio.
 
+Give each detail page a title with the sound name and its source, and a description (meta and
+OG) with the source, event type, integrated loudness, true peak, and duration, instead of the
+site-wide title and subtitle.
+
 Generate a root XML sitemap containing every English and Japanese canonical page with reciprocal
 `hreflang` and `x-default` alternates. Reference it from `robots.txt`. Publish the square SVG
 favicon at the stable root URL `/favicon.svg` and link every page to it.

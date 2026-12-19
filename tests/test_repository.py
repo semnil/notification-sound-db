@@ -225,6 +225,31 @@ def test_japanese_pages_link_to_japanese_pages(tmp_path: Path) -> None:
     assert outside == []
 
 
+def test_pages_other_than_the_list_have_their_own_title_and_description(tmp_path: Path) -> None:
+    destination = build_site(ROOT, tmp_path / "site")
+
+    def head(page: Path) -> tuple[str, str, str]:
+        html = page.read_text(encoding="utf-8")
+        title = re.search(r"<title>([^<]*)</title>", html)[1]
+        description = re.search(r'<meta name="description" content="([^"]*)"', html)[1]
+        og = re.search(r'<meta property="og:description" content="([^"]*)"', html)[1]
+        return title, description, og
+
+    for prefix in ("", "ja/"):
+        list_title, list_description, _ = head(destination / f"{prefix}index.html")
+        pages = [destination / f"{prefix}methodology.html"]
+        pages += sorted((destination / f"{prefix}sounds").glob("*.html"))
+        shared = []
+        for page in pages:
+            title, description, og = head(page)
+            assert og == description, page
+            if title == list_title or description == list_description:
+                shared.append(page.relative_to(destination).as_posix())
+        assert shared == []
+        sound = head(next(iter(sorted((destination / f"{prefix}sounds").glob("*.html")))))
+        assert "LUFS" in sound[1] and "dBTP" in sound[1]
+
+
 def test_spectrum_chart_places_frequency_horizontally_and_energy_vertically() -> None:
     asset = {
         "spectrum": {

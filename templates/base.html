@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>{% block title %}{{ text.title }}{% endblock %}</title>
-  <meta name="description" content="{{ text.subtitle }}">
+  <meta name="description" content="{% block description %}{{ text.subtitle }}{% endblock %}">
   <meta name="google-site-verification" content="O6oFrJyEg-Om0e19Q1QZpGG3DeKfy0ggL_tQWnAaWgI" />
   {% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
   {% if alternates.en %}<link rel="alternate" hreflang="en" href="{{ alternates.en }}">{% endif %}
@@ -13,7 +13,7 @@
   {% if alternates.en %}<link rel="alternate" hreflang="x-default" href="{{ alternates.en }}">{% endif %}
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ self.title()|striptags }}">
-  <meta property="og:description" content="{{ text.subtitle }}">
+  <meta property="og:description" content="{{ self.description()|striptags }}">
   <meta property="og:locale" content="{{ 'ja_JP' if lang == 'ja' else 'en_US' }}">
   {% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
   <link rel="icon" href="{{ paths.root_prefix }}favicon.svg" type="image/svg+xml" sizes="any">

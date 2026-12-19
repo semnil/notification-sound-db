@@ -56,6 +56,14 @@ TEXT = {
         "table_scroll_right": "Scroll table right",
         "details": "Details",
         "methodology": "Methodology",
+        "methodology_description": (
+            "This database measures original audio files bundled with operating systems and "
+            "applications without gain changes or normalization."
+        ),
+        "detail_description": (
+            "{name} — {source}, {event}. Integrated loudness {integrated}, "
+            "true peak {true_peak}, duration {duration}."
+        ),
         "download_csv": "Download CSV",
         "download_json": "Browse JSON",
         "disclaimer": (
@@ -143,6 +151,14 @@ TEXT = {
         "table_scroll_right": "表を右へスクロール",
         "details": "詳細",
         "methodology": "測定方法",
+        "methodology_description": (
+            "このデータベースは、OSおよびアプリに同梱された元の音声ファイルを、"
+            "ゲイン変更や正規化を行わずに測定します。"
+        ),
+        "detail_description": (
+            "{source}・{event}「{name}」。統合ラウドネス {integrated}、"
+            "トゥルーピーク {true_peak}、長さ {duration}。"
+        ),
         "download_csv": "CSVをダウンロード",
         "download_json": "JSONを見る",
         "disclaimer": (
